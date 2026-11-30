@@ -41,7 +41,7 @@
   }
   body {
     min-width: 320px;
-    min-height: 100vh;
+    min-height: 100dvh;
     font-size: 18px;
     line-height: 1.75;
     background: var(--ivory);
@@ -78,7 +78,7 @@
 
 .invitation {
   overflow: clip;
-  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--ivory);
 }
 .focus-ring:focus-visible,
