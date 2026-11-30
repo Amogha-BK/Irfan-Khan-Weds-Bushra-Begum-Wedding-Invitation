@@ -20,14 +20,14 @@ export type Celebration = {
 };
 
 const nikahVenue = {
-  name: "",
-  address: "",
+  name: "Mannat Manzil",
+  address: "Sanjivini Vihar 7th lane, Near Sriram Nagar, Aska Road, Brahmapur, Odisha 760002",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=7MF68QHP%2B8M",
 };
 
 const walimaVenue = {
-  name: "",
-  address: "",
+  name: "Lucky Celebration open mandap",
+  address: "Tulsi Nagar 7th Lane, Aska road, Brahmapur, Odisha 760001",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=8Q9R%2BWF+Brahmapur%2C+Odisha",
 };
 
@@ -42,7 +42,7 @@ export const invitationConfig = {
     brideQualification: "",
     groomQualification: "",
     groomParents: `S/o ${groomParents}`,
-    brideParents: "",
+    brideParents: "D/o Asgar Sharif & Taherun Nisha",
     brideGrandparents: "",
     groomGrandparents: "",
   },
@@ -88,11 +88,11 @@ export const invitationConfig = {
       shortName: "Dawat-e-Walima",
       title: "Dawat-e-Walima",
       dateLabel: "Tuesday, 22 December 2026",
-      timeLabel: "8:00 PM onwards",
+      timeLabel: "9:00 PM",
       venue: walimaVenue.name,
       address: walimaVenue.address,
-      supportingLine: "Dawat-e-Walima from 8:00 PM onwards.",
-      start: "2026-12-22T20:00:00+05:30",
+      supportingLine: "Dawat-e-Walima at 9:00 PM.",
+      start: "2026-12-22T21:00:00+05:30",
       calendarTitle: "Irfan & Bushra · Dawat-e-Walima",
       image: "/assets/reception-hd-opt.webp",
       scene: "lanterns",
