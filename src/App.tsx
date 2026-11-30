@@ -46,18 +46,12 @@ const navItems = [
   ["Blessings", "blessings"],
 ] as const;
 
-function Monogram({ className = "" }: { className?: string }) {
-  const config = useInvitation();
+function Monogram() {
   return (
-    <span
-      className={`monogram ${className}`}
-      role="img"
-      aria-label={`${config.display.initials.join(" and ")} wedding monogram for ${config.display.names.join(" and ")}`}
-    >
-      <span>{config.display.initials[0]}</span>
-      <span className="monogram-ampersand">&amp;</span>
-      <span>{config.display.initials[1]}</span>
-    </span>
+    <svg className="script-initials" viewBox="0 0 100 88" role="img" aria-label="J B">
+      <text x="20" y="47">J</text>
+      <text x="48" y="73">B</text>
+    </svg>
   );
 }
 
@@ -200,7 +194,6 @@ function MusicControl({
 }
 
 function Navigation() {
-  const config = useInvitation();
   const [open, setOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const toggle = useRef<HTMLButtonElement>(null);
@@ -230,7 +223,7 @@ function Navigation() {
         aria-label="Home"
         onClick={() => setOpen(false)}
       >
-        {config.display.initials[0]} <span>&</span> {config.display.initials[1]}
+        <Monogram />
       </a>
       <div id="invitation-navigation" className={`nav-links ${open ? "nav-links-open" : ""}`}>
         {navItems.map(([label, id]) => (
@@ -465,6 +458,12 @@ export default function App() {
     },
   };
   const familyOrder = couple.groomFirst ? (["Groom", "Bride"] as const) : (["Bride", "Groom"] as const);
+  const namesInCopy = [families.Bride.name, families.Groom.name, ...display.names]
+    .map((name) => name.replace(/[.*+?^$(){}|[\]\\]/g, "\\$&"))
+    .join("|");
+  const invitationCopy = config.invitationLine.split(
+    new RegExp("(?<![\\p{L}\\p{N}])(" + namesInCopy + ")(?![\\p{L}\\p{N}])", "gu"),
+  );
   const [started, setStarted] = useState(false);
   const [opened, setOpened] = useState(false);
   const [revealed, setRevealed] = useState(false);
@@ -606,7 +605,7 @@ export default function App() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
             >
-              <Monogram className="family-monogram" />
+              <Monogram />
               <p className="arabic-bismillah-small text-[#d4af37]" dir="rtl" lang="ar">
                 بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
               </p>
@@ -622,7 +621,7 @@ export default function App() {
                       {index === 1 && <span className="family-weds text-[#d4af37]">and</span>}
                       <div className="formal-name-card midnight-name-card">
                         <span className="formal-role text-[#d4af37]">{role}</span>
-                        <h2>{name}</h2>
+                        <h2><span className="couple-signature">{name}</span></h2>
                         {qualification && <p className="formal-qualification">{qualification}</p>}
                         {parents && <p>{parents}</p>}
                         {grandparents && <p>{grandparents}</p>}
@@ -633,7 +632,9 @@ export default function App() {
               </div>
 
               <p className="invitation-main-paragraph">
-                {config.invitationLine}
+                {invitationCopy.map((part, index) =>
+                  index % 2 === 1 ? <span className="inline-couple-signature" key={index}>{part}</span> : part,
+                )}
               </p>
 
               <p className="family-blessing text-[#f3e5ab] italic">

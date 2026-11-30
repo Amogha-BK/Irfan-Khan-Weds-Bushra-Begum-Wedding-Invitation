@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Allison&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -1541,9 +1541,9 @@ footer .monogram {
 .portrait-illustration {
   position: absolute;
   top: 17%;
-  left: 9%;
+  left: 15%;
   width: 82%;
-  bottom: 4.7%;
+  bottom: 11%;
   transform-origin: 50% 100%;
 }
 .portrait-illustration img {
@@ -3894,12 +3894,44 @@ footer .monogram {
 .midnight-family-section::before {
   content: none;
 }
-.family-section .family-monogram {
-  display: flex;
-  margin: 0 auto 32px;
-  color: #f3d47b;
-  background: #081225;
-  border-color: #d4af37;
+.script-initials {
+  display: block;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 24px;
+  color: #e5c158;
+  fill: currentColor;
+  font: 400 42px "Great Vibes", cursive;
+  letter-spacing: normal;
+}
+
+.nav-mark .script-initials {
+  width: 52px;
+  height: 52px;
+  margin: 0;
+}
+
+.cinematic-hero h1 .hero-name,
+.hero-art-caption,
+.formal-name-card h2 .couple-signature,
+.scratch-couple-names,
+.closing-couple-names,
+.inline-couple-signature {
+  font-family: "Allison", "Great Vibes", cursive;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.hero-art-caption {
+  font-size: clamp(26px, 5vw, 36px);
+  line-height: 1.15;
+}
+
+.inline-couple-signature {
+  font-size: 1.65em;
+  line-height: 1;
+  white-space: nowrap;
 }
 .family-section .invitation-families .midnight-name-card {
   height: auto;
