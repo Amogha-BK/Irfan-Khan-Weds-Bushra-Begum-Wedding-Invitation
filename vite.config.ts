@@ -60,7 +60,11 @@ type FigmaSiteConfiguration = {
     icon?: string;
   };
   openGraph?: {
+    path?: string;
     image?: string;
+    imageWidth?: number;
+    imageHeight?: number;
+    imageAlt?: string;
   };
   analytics?: {
     googleAnalyticsId?: string;
@@ -95,6 +99,8 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
   const favicon = config.icons?.icon ?? "/favicon.png";
   const deploymentHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
   const siteUrl = deploymentHost ? `https://${deploymentHost}/` : "/";
+  const sharePath = config.openGraph?.path ?? "/";
+  const shareUrl = deploymentHost ? new URL(sharePath, siteUrl).href : sharePath;
   const configuredImage = config.openGraph?.image ?? "";
   const socialImage = deploymentHost && configuredImage
     ? new URL(configuredImage, siteUrl).href
@@ -173,7 +179,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
           tags.push(
             {
               tag: "meta",
-              attrs: { property: "og:url", content: siteUrl },
+              attrs: { property: "og:url", content: shareUrl },
               injectTo: "head",
             },
             {
@@ -186,6 +192,18 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
               attrs: { property: "og:image:secure_url", content: socialImage },
               injectTo: "head",
             },
+          );
+          const imageDetails = {
+            "og:image:width": config.openGraph?.imageWidth,
+            "og:image:height": config.openGraph?.imageHeight,
+            "og:image:alt": config.openGraph?.imageAlt,
+          };
+          for (const [property, value] of Object.entries(imageDetails)) {
+            if (value !== undefined) {
+              tags.push({ tag: "meta", attrs: { property, content: String(value) }, injectTo: "head" });
+            }
+          }
+          tags.push(
             {
               tag: "meta",
               attrs: { name: "twitter:card", content: "summary_large_image" },
@@ -197,6 +215,13 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
               injectTo: "head",
             },
           );
+          if (config.openGraph?.imageAlt) {
+            tags.push({
+              tag: "meta",
+              attrs: { name: "twitter:image:alt", content: config.openGraph.imageAlt },
+              injectTo: "head",
+            });
+          }
         }
 
         if (googleAnalyticsId) {

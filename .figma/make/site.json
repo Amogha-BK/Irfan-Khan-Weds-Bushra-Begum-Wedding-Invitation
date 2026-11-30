@@ -4,14 +4,15 @@
   "icons": {
     "icon": "/favicon.png"
   },
-  "robots": {
-    "index": false
-  },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
   },
   "openGraph": {
-    "image": "/assets/wedding-share-cover-irfan-bushra.jpg"
+    "path": "/invite",
+    "image": "/assets/wedding-share-cover-irfan-bushra-v2.jpg",
+    "imageWidth": 1120,
+    "imageHeight": 640,
+    "imageAlt": "Irfan Khan and Bushra Begum's wedding invitation"
   }
 }
