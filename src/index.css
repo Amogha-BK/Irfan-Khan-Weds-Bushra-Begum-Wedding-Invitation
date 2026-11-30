@@ -1501,12 +1501,11 @@ footer .monogram {
 /* The couple remains a crisp illustration; light and framing supply the motion. */
 .couple-portrait {
   position: relative;
-  isolation: isolate;
 }
 .portrait-aura {
   position: absolute;
   inset: 5% -14% 0;
-  z-index: -1;
+  pointer-events: none;
   background: radial-gradient(ellipse at 50% 60%, #eadca565, #fff8dc00 67%);
   border-radius: 50%;
 }
