@@ -35,7 +35,7 @@ export const customerRecord: WeddingRecord = {
   contacts: [...original.contacts],
   optional: { ...original.optional },
   media: {
-    portraitUrl: "/assets/couple-illustration.webp",
+    portraitUrl: "/assets/couple-illustration-irfan-bushra.jpg",
     portraitAlt: "Illustrated couple Irfan Khan and Bushra Begum",
     venueArtworkUrl: original.artwork,
   },

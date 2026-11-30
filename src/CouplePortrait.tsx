@@ -86,6 +86,7 @@ export function CouplePortrait({
       <div className="portrait-plinth" aria-hidden="true" />
       <m.div
         className="portrait-illustration"
+        style={{ mixBlendMode: "multiply" }}
         initial={shouldAnimate ? { opacity: 0, y: 24, scale: 0.96 } : false}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 1.5, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
