@@ -11,7 +11,7 @@ export const customerRecord: WeddingRecord = {
   couple: {
     first: original.couple.first,
     second: original.couple.second,
-    groomFirst: false,
+    groomFirst: true,
     groomFullName: original.couple.groomFullName,
     brideFullName: original.couple.brideFullName,
     brideQualification: original.couple.brideQualification,

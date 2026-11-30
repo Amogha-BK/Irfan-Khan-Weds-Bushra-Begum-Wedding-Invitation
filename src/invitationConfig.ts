@@ -35,8 +35,8 @@ const groomParents = "Hussain Khan & Tahera Begum";
 
 export const invitationConfig = {
   couple: {
-    first: "Irfan",
-    second: "Bushra",
+    first: "Bushra",
+    second: "Irfan",
     groomFullName: "Irfan Khan",
     brideFullName: "Bushra Begum",
     brideQualification: "",
