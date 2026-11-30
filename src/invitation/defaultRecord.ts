@@ -5,13 +5,13 @@ export const customerRecord: WeddingRecord = {
   version: 1,
   templateId: "botanical",
   language: "en",
-  weddingDate: "2027-01-09",
-  city: "Hyderabad",
-  scratchLocation: "January 9, 2027",
+  weddingDate: "2026-12-20",
+  city: "Berhampur, Odisha, India",
+  scratchLocation: "December 20, 2026",
   couple: {
     first: original.couple.first,
     second: original.couple.second,
-    groomFirst: true,
+    groomFirst: false,
     groomFullName: original.couple.groomFullName,
     brideFullName: original.couple.brideFullName,
     brideQualification: original.couple.brideQualification,
@@ -36,13 +36,13 @@ export const customerRecord: WeddingRecord = {
   optional: { ...original.optional },
   media: {
     portraitUrl: "/assets/couple-illustration.webp",
-    portraitAlt: "Illustrated couple Dr. Shaik Fareen Banu in red bridal outfit and Nellikavil Mohammed Javeed in ivory sherwani",
+    portraitAlt: "Illustrated couple Irfan Khan and Bushra Begum",
     venueArtworkUrl: original.artwork,
   },
   wording: {
     heroMessage: "Request the honour of your presence as they begin their beautiful journey together.",
     heroFootnote: "Your presence and duas mean the world to us.",
-    celebrationsIntro: "We invite you to our Nikah in Hyderabad and our wedding ceremony in Kerala.",
+    celebrationsIntro: "We invite you to our Nikah and Dawat-e-Walima in Berhampur, Odisha.",
     closingNote: original.closingBlessing,
   },
   celebrations: original.celebrations.map((event: Celebration) => ({
